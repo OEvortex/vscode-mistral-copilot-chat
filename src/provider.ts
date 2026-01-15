@@ -466,8 +466,8 @@ export class MistralChatModelProvider implements LanguageModelChatProvider {
 					let mistralId = this.getMistralToolCallId(part.callId);
 					if (!mistralId) {
 						mistralId = this.generateToolCallId();
-						this.toolCallIdMapping.set(mistralId, part.callId);
-						this.reverseToolCallIdMapping.set(part.callId, mistralId);
+						this.toolCallIdMapping.set(part.callId, mistralId);
+						this.reverseToolCallIdMapping.set(mistralId, part.callId);
 					}
 					toolNameByCallId.set(mistralId, part.name);
 					toolCalls.push({
@@ -487,8 +487,8 @@ export class MistralChatModelProvider implements LanguageModelChatProvider {
 					let mistralId = this.getMistralToolCallId(part.callId);
 					if (!mistralId) {
 						mistralId = this.generateToolCallId();
-						this.toolCallIdMapping.set(mistralId, part.callId);
-						this.reverseToolCallIdMapping.set(part.callId, mistralId);
+						this.toolCallIdMapping.set(part.callId, mistralId);
+						this.reverseToolCallIdMapping.set(mistralId, part.callId);
 					}
 					const resultText = part.content
 						.filter(p => p instanceof LanguageModelTextPart)
